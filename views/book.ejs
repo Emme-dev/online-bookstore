@@ -8,6 +8,12 @@
     <p class="meta"><a href="/?category=<%= encodeURIComponent(book.category) %>"><%= book.category %></a><% if (book.year) { %>, first published <%= book.year %><% } %></p>
     <p class="price big"><%= naira(book.price) %></p>
     <p><%= book.stock === 0 ? 'Sold out' : book.stock <= 4 ? `Only ${book.stock} left` : 'In stock' %></p>
+    <% if (book.stock > 0) { %>
+    <form method="post" action="/cart/add">
+      <%- include('partials/csrf') %><input type="hidden" name="book" value="<%= book.id %>">
+      <button>Add to cart</button>
+    </form>
+    <% } %>
   </div>
 </article>
 <% if (related.length) { %>

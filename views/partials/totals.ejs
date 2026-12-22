@@ -1,0 +1,5 @@
+<dl class="totals">
+  <dt>Books</dt><dd><%= naira(sums.total - sums.delivery) %></dd>
+  <dt>Delivery</dt><dd><%= sums.delivery ? naira(sums.delivery) : 'Free' %></dd>
+  <dt>Total</dt><dd><%= naira(sums.total) %></dd>
+</dl>

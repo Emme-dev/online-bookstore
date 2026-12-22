@@ -34,3 +34,6 @@ export function toId(value) {
 }
 
 export const field = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+
+export const showDate = (iso) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Lagos' });

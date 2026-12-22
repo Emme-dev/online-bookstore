@@ -1,0 +1,17 @@
+<%- include('partials/top') %>
+<h1>Order <%= order.id %></h1>
+<p><%= showDate(order.created_at) %> <span class="status <%= order.status %>"><%= order.status %></span></p>
+<div class="split">
+  <div class="scroll"><table>
+    <thead><tr><th>Book</th><th class="num">Price</th><th class="num">Quantity</th><th class="num">Subtotal</th></tr></thead>
+    <tbody><% for (const i of items) { %>
+      <tr><td><%= i.title %></td><td class="num"><%= naira(i.price) %></td><td class="num"><%= i.quantity %></td><td class="num"><%= naira(i.price * i.quantity) %></td></tr>
+    <% } %></tbody>
+  </table></div>
+  <aside>
+    <%- include('partials/totals', { sums: order }) %>
+    <h3>Delivering to</h3>
+    <p><%= order.full_name %><br><%= order.address %><br><%= order.state %><br><%= order.phone %></p>
+  </aside>
+</div>
+<%- include('partials/bottom') %>

@@ -15,8 +15,9 @@
     <button>Search</button>
   </form>
   <nav class="links" aria-label="Account">
+    <a href="/cart">Cart<% if (locals.cartCount) { %> (<%= cartCount %>)<% } %></a>
     <% if (locals.user) { %>
-    <span><%= user.name %></span>
+    <a href="/orders">My orders</a>
     <form method="post" action="/logout"><%- include('csrf') %><button class="plain">Log out</button></form>
     <% } else { %>
     <a href="/login">Log in</a>

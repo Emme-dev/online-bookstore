@@ -1,0 +1,36 @@
+<%- include('partials/top') %>
+<h1>Your cart</h1>
+<% if (!cart.items.length) { %>
+<p>Nothing here yet. <a href="/">Find a book</a>.</p>
+<% } else { %>
+<div class="split">
+  <ul class="lines">
+    <% for (const item of cart.items) { %>
+    <li>
+      <div class="cover thumb"><%- coverArt(item) %></div>
+      <div>
+        <a href="/books/<%= item.id %>"><b><%= item.title %></b></a><br><small><%= item.author %></small>
+        <% if (item.problem) { %><p class="problem"><%= item.problem %></p><% } %>
+        <div class="actions">
+          <form method="post" action="/cart/update">
+            <%- include('partials/csrf') %><input type="hidden" name="book" value="<%= item.id %>">
+            <input type="number" name="quantity" min="1" max="<%= Math.max(item.stock, 1) %>" value="<%= item.quantity %>" aria-label="Quantity of <%= item.title %>">
+            <button class="plain">Update</button>
+          </form>
+          <form method="post" action="/cart/update">
+            <%- include('partials/csrf') %><input type="hidden" name="book" value="<%= item.id %>"><input type="hidden" name="quantity" value="0">
+            <button class="plain" aria-label="Remove <%= item.title %>">Remove</button>
+          </form>
+        </div>
+      </div>
+      <span class="price"><%= naira(item.subtotal) %></span>
+    </li>
+    <% } %>
+  </ul>
+  <aside>
+    <%- include('partials/totals', { sums: cart }) %>
+    <% if (cart.ready) { %><a class="button" href="/checkout">Go to checkout</a><% } %>
+  </aside>
+</div>
+<% } %>
+<%- include('partials/bottom') %>

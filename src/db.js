@@ -33,6 +33,36 @@ const schema = `
     user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS cart_items (
+    session_id INTEGER NOT NULL REFERENCES sessions (id) ON DELETE CASCADE,
+    book_id INTEGER NOT NULL REFERENCES books (id),
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    PRIMARY KEY (session_id, book_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users (id),
+    status TEXT NOT NULL DEFAULT 'paid' CHECK (status IN ('paid', 'shipped', 'delivered', 'cancelled')),
+    full_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    address TEXT NOT NULL,
+    state TEXT NOT NULL,
+    delivery INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+  );
+
+  -- Title and price are copied so old orders stay correct when a book changes.
+  CREATE TABLE IF NOT EXISTS order_items (
+    order_id INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+    book_id INTEGER NOT NULL REFERENCES books (id),
+    title TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    PRIMARY KEY (order_id, book_id)
+  );
 `;
 
 export const plain = (text) => String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -45,4 +75,16 @@ export function openDb(file = process.env.DB_FILE || 'data/bookstore.db') {
   // Lets a search for "Adebayo" find "Adébáyọ̀".
   db.function('plain', { deterministic: true }, plain);
   return db;
+}
+
+export function transaction(db, work) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result = work();
+    db.exec('COMMIT');
+    return result;
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
 }

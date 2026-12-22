@@ -77,3 +77,33 @@ small { color: var(--soft); font-weight: 400; }
 .flash, .errors { padding: 12px 16px; border-radius: 6px; margin: 0 0 24px; }
 .flash { background: var(--wash); }
 .errors { background: #fdecef; color: var(--bad); list-style: none; }
+
+.split { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
+.split > * { min-width: 0; }
+.split .stack { margin-top: 0; }
+aside { background: var(--wash); border-radius: 8px; padding: 20px; }
+aside h3 { margin: 24px 0 4px; font-size: 1rem; }
+aside p { margin: 0; overflow-wrap: anywhere; }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin: 0 0 16px; }
+.totals dd { margin: 0; text-align: right; }
+.totals :nth-last-child(-n+2) { font-weight: 750; font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.lines, .mini { list-style: none; margin: 0; padding: 0; }
+.mini { margin-bottom: 16px; }
+.lines li { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.lines li:first-child { padding-top: 0; }
+.thumb { margin: 0; box-shadow: none; align-self: start; }
+.actions, .actions form { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
+.actions { margin-top: 10px; }
+.actions input[type=number] { width: 72px; padding: 5px 8px; }
+.actions button.plain { color: var(--indigo); }
+.problem { color: var(--bad); margin: 6px 0 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: var(--soft); font-weight: 600; font-size: .9rem; }
+th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.status { display: inline-block; padding: 1px 10px; border-radius: 4px; font-size: .88rem; font-weight: 600; text-transform: capitalize; background: var(--wash); }
+.status.paid { background: #fdedc8; }
+.status.delivered { background: #d3f0e3; }
+.status.cancelled { background: #fdecef; color: var(--bad); }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } }

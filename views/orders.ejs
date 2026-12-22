@@ -1,0 +1,11 @@
+<%- include('partials/top') %>
+<h1>My orders</h1>
+<% if (!orders.length) { %><p>You have not ordered anything yet. <a href="/">Find a book</a>.</p><% } else { %>
+<div class="scroll"><table>
+  <thead><tr><th>Order</th><th>Date</th><th>Books</th><th>Status</th><th class="num">Total</th></tr></thead>
+  <tbody><% for (const o of orders) { %>
+    <tr><td><a href="/orders/<%= o.id %>">Order <%= o.id %></a></td><td><%= showDate(o.created_at) %></td><td><%= o.books %></td><td><span class="status <%= o.status %>"><%= o.status %></span></td><td class="num"><%= naira(o.total) %></td></tr>
+  <% } %></tbody>
+</table></div>
+<% } %>
+<%- include('partials/bottom') %>
