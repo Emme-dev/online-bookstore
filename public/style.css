@@ -112,3 +112,4 @@ th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
 .actions.flat { margin: 0; flex-wrap: nowrap; }
 .hidden-book td { color: var(--soft); }
 td .low { margin: 0; font-weight: 700; }
+@media (max-width: 760px) { .scroll table { min-width: 620px; } }
