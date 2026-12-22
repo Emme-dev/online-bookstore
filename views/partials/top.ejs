@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Ìwé Books</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/">Ìwé Books</a>
+  <form class="search" action="/" role="search">
+    <input type="search" name="q" aria-label="Search by title or author" placeholder="Search by title or author" value="<%= locals.q || '' %>">
+    <button>Search</button>
+  </form>
+</header>
+<main>

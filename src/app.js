@@ -1,0 +1,31 @@
+import express from 'express';
+import { fileURLToPath } from 'node:url';
+import { coverArt, naira } from './helpers.js';
+import { shopRoutes } from './routes/shop.js';
+
+const path = (p) => fileURLToPath(new URL(p, import.meta.url));
+
+export function createApp(db) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('view engine', 'ejs');
+  app.set('views', path('../views'));
+  Object.assign(app.locals, { naira, coverArt });
+
+  app.use(express.static(path('../public')));
+  app.use('/fonts', express.static(path('../node_modules/@fontsource-variable/bricolage-grotesque/files')));
+
+  app.use(shopRoutes(db));
+
+  app.use((req, res) => {
+    res.status(404).render('error', { title: 'Not found', message: 'We could not find that page.' });
+  });
+  app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = err.status || 500;
+    if (status >= 500) console.error(err);
+    const message = status < 500 && err.expose ? err.message : 'Something broke on our side. Please try again.';
+    res.status(status).render('error', { title: 'Sorry', message });
+  });
+  return app;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "online-bookstore",
+  "version": "1.0.0",
+  "description": "A small online bookstore with search, cart, test checkout and an admin page",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

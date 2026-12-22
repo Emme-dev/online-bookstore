@@ -1,0 +1,17 @@
+<%- include('partials/top') %>
+<article class="book">
+  <div class="cover big"><%- coverArt(book) %><div class="label"><b><%= book.title %></b><span><%= book.author %></span></div></div>
+  <div>
+    <h1><%= book.title %></h1>
+    <p class="by"><%= book.author %></p>
+    <p><%= book.description %></p>
+    <p class="meta"><a href="/?category=<%= encodeURIComponent(book.category) %>"><%= book.category %></a><% if (book.year) { %>, first published <%= book.year %><% } %></p>
+    <p class="price big"><%= naira(book.price) %></p>
+    <p><%= book.stock === 0 ? 'Sold out' : book.stock <= 4 ? `Only ${book.stock} left` : 'In stock' %></p>
+  </div>
+</article>
+<% if (related.length) { %>
+<h2>More in <%= book.category %></h2>
+<div class="grid"><% for (const other of related) { %><%- include('partials/card', { book: other }) %><% } %></div>
+<% } %>
+<%- include('partials/bottom') %>

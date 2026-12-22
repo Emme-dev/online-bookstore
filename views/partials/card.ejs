@@ -1,0 +1,5 @@
+<a class="card" href="/books/<%= book.id %>">
+  <div class="cover"><%- coverArt(book) %><div class="label"><b><%= book.title %></b><span><%= book.author %></span></div></div>
+  <span class="price"><%= naira(book.price) %></span>
+  <% if (book.stock === 0) { %><span class="low">Sold out</span><% } else if (book.stock <= 4) { %><span class="low"><%= book.stock %> left</span><% } %>
+</a>

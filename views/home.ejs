@@ -1,0 +1,35 @@
+<%- include('partials/top') %>
+<div class="heading">
+  <h1><%= q ? `Results for “${q}”` : category || 'All books' %></h1>
+  <form class="sort" action="/">
+    <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+    <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+    <label>Sort by
+      <select name="sort" onchange="this.form.submit()">
+        <% for (const [value, text] of [['title','Title'],['price-low','Lowest price'],['price-high','Highest price'],['newest','Newest']]) { %>
+        <option value="<%= value %>" <%= sort === value ? 'selected' : '' %>><%= text %></option>
+        <% } %>
+      </select>
+    </label>
+    <noscript><button>Sort</button></noscript>
+  </form>
+</div>
+<nav class="tabs" aria-label="Categories">
+  <a href="<%= link({ category: '' }) %>" <%= category ? '' : 'aria-current=page' %>>All</a>
+  <% for (const c of categories) { %>
+  <a href="<%= link({ category: c.category }) %>" <%= category === c.category ? 'aria-current=page' : '' %>><%= c.category %></a>
+  <% } %>
+</nav>
+<% if (books.length) { %>
+<div class="grid"><% for (const book of books) { %><%- include('partials/card', { book }) %><% } %></div>
+<% } else { %>
+<p class="empty">No books match that. Try a shorter word or <a href="/">see all books</a>.</p>
+<% } %>
+<% if (pages > 1) { %>
+<nav class="pages" aria-label="Pages">
+  <% if (page > 1) { %><a href="<%= link({ page: page - 1 }) %>">Previous</a><% } %>
+  <span>Page <%= page %> of <%= pages %></span>
+  <% if (page < pages) { %><a href="<%= link({ page: page + 1 }) %>">Next</a><% } %>
+</nav>
+<% } %>
+<%- include('partials/bottom') %>
