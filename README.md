@@ -16,6 +16,16 @@ npm start
 
 Open http://localhost:3000.
 
+If port 3000 is already in use, pick another one:
+
+```bash
+# Windows PowerShell
+$env:PORT=4000; npm start
+
+# Mac, Linux or Git Bash
+PORT=4000 npm start
+```
+
 To use the admin page, create an account in the shop, then run:
 
 ```bash
