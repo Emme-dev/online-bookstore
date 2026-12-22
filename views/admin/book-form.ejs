@@ -1,0 +1,19 @@
+<%- include('../partials/top') %>
+<div class="narrow">
+  <h1><%= title %></h1>
+  <%- include('../partials/errors') %>
+  <form method="post" action="<%= action %>" class="stack">
+    <%- include('../partials/csrf') %>
+    <label>Title <input name="title" value="<%= values.title %>" maxlength="200" required></label>
+    <label>Author <input name="author" value="<%= values.author %>" maxlength="200" required></label>
+    <label>Category <input name="category" value="<%= values.category %>" list="categories" maxlength="40" required></label>
+    <datalist id="categories"><% for (const c of categories) { %><option value="<%= c %>"><% } %></datalist>
+    <label>Year first published <input name="year" value="<%= values.year %>" inputmode="numeric" maxlength="4"></label>
+    <label>Price in naira <input name="price" value="<%= values.price %>" inputmode="decimal" required></label>
+    <label>Stock <input name="stock" value="<%= values.stock %>" inputmode="numeric" required></label>
+    <label>Description <textarea name="description" rows="4" maxlength="2000"><%= values.description %></textarea></label>
+    <button>Save</button>
+  </form>
+  <a href="/admin/books">Cancel</a>
+</div>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/top') %>
+<h1>Orders</h1>
+<%- include('../partials/admin-tabs', { here: 'orders' }) %>
+<p class="summary"><b><%= naira(stats.sales) %></b> in sales from <b><%= stats.orders %></b> <%= stats.orders === 1 ? 'order' : 'orders' %>. <b><%= stats.to_ship %></b> waiting to ship.</p>
+<% if (!orders.length) { %><p>No orders yet.</p><% } else { %>
+<div class="scroll"><table>
+  <thead><tr><th>Order</th><th>Deliver to</th><th>Books</th><th class="num">Total</th><th>Status</th><th>Change to</th></tr></thead>
+  <tbody><% for (const o of orders) { %>
+    <tr>
+      <td><b><%= o.id %></b><br><small><%= showDate(o.created_at) %></small></td>
+      <td><%= o.full_name %>, <%= o.phone %><br><small><%= o.address %>, <%= o.state %></small></td>
+      <td><%= o.books %></td>
+      <td class="num"><%= naira(o.total) %></td>
+      <td><span class="status <%= o.status %>"><%= o.status %></span></td>
+      <td><div class="actions flat"><% for (const s of nextSteps[o.status]) { %>
+        <form method="post" action="/admin/orders/<%= o.id %>/status"><%- include('../partials/csrf') %><input type="hidden" name="status" value="<%= s %>"><button class="plain" aria-label="Mark order <%= o.id %> as <%= s %>"><%= s[0].toUpperCase() + s.slice(1) %></button></form>
+      <% } %></div></td>
+    </tr>
+  <% } %></tbody>
+</table></div>
+<% } %>
+<%- include('../partials/bottom') %>

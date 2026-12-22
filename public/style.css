@@ -107,3 +107,8 @@ th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
 .status.delivered { background: #d3f0e3; }
 .status.cancelled { background: #fdecef; color: var(--bad); }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+
+.summary { font-size: 1.15rem; margin: 0 0 24px; }
+.actions.flat { margin: 0; flex-wrap: nowrap; }
+.hidden-book td { color: var(--soft); }
+td .low { margin: 0; font-weight: 700; }

@@ -1,0 +1,16 @@
+<%- include('../partials/top') %>
+<div class="heading"><h1>Books</h1><a class="button" href="/admin/books/new">Add a book</a></div>
+<%- include('../partials/admin-tabs', { here: 'books' }) %>
+<div class="scroll"><table>
+  <thead><tr><th>Title</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Actions</th></tr></thead>
+  <tbody><% for (const b of books) { %>
+    <tr class="<%= b.archived ? 'hidden-book' : '' %>">
+      <td><b><%= b.title %></b><% if (b.archived) { %> (hidden)<% } %><br><small><%= b.author %></small></td>
+      <td><%= b.category %></td><td class="num"><%= naira(b.price) %></td>
+      <td class="num"><% if (b.stock <= 4) { %><span class="low"><%= b.stock %></span><% } else { %><%= b.stock %><% } %></td>
+      <td><div class="actions flat"><a href="/admin/books/<%= b.id %>" aria-label="Edit <%= b.title %>">Edit</a>
+        <form method="post" action="/admin/books/<%= b.id %>/archive"><%- include('../partials/csrf') %><button class="plain" aria-label="<%= b.archived ? 'Show' : 'Hide' %> <%= b.title %>"><%= b.archived ? 'Show' : 'Hide' %></button></form></div></td>
+    </tr>
+  <% } %></tbody>
+</table></div>
+<%- include('../partials/bottom') %>

@@ -92,6 +92,12 @@ export function requireLogin(req, res, next) {
   res.redirect('/login?next=' + encodeURIComponent(req.method === 'GET' ? req.originalUrl : '/'));
 }
 
+export function requireAdmin(req, res, next) {
+  if (!req.user) return requireLogin(req, res, next);
+  if (!req.user.isAdmin) throw httpError(404, 'We could not find that page.');
+  next();
+}
+
 // Slows down password guessing: 8 wrong tries per address and email in 15 minutes.
 export function loginLimiter(limit = 8, windowMs = 15 * 60 * 1000) {
   const tries = new Map();
