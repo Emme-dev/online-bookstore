@@ -1,6 +1,8 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
+import { checkCsrf, sessions } from './auth.js';
 import { coverArt, naira } from './helpers.js';
+import { accountRoutes } from './routes/accounts.js';
 import { shopRoutes } from './routes/shop.js';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -15,7 +17,11 @@ export function createApp(db) {
   app.use(express.static(path('../public')));
   app.use('/fonts', express.static(path('../node_modules/@fontsource-variable/bricolage-grotesque/files')));
 
+  app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+  app.use(sessions(db), checkCsrf);
+
   app.use(shopRoutes(db));
+  app.use(accountRoutes(db));
 
   app.use((req, res) => {
     res.status(404).render('error', { title: 'Not found', message: 'We could not find that page.' });

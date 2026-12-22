@@ -32,3 +32,5 @@ export function toId(value) {
   if (!Number.isSafeInteger(id) || id < 1) throw httpError(404, 'We could not find that page.');
   return id;
 }
+
+export const field = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
